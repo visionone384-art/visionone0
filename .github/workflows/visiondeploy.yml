@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M. Sandhi Maulana — Portofolio &amp; Katalog Produk Kustom</title>
+  <meta name="description" content="Menyediakan jasa desain grafis dan cetak produk kustom berkualitas tinggi. Mengubah ide kreatif menjadi produk nyata dengan tampilan modern dan profesional." />
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-putih: #FFFFFF;
+      --bg-abu-muda: #F6F6F6;
+      --teks-hitam: #000000;
+      --teks-sekunder: #525252;
+      --garis: #E5E5E5;
+      --max-lebar: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-putih);
+      color: var(--teks-hitam);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-lebar);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar Sticky */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--garis);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 72px;
+    }
+
+    .logo {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--teks-sekunder);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--teks-hitam);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--teks-hitam); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--teks-hitam);
+      color: var(--teks-hitam);
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 96px 0 88px;
+      border-bottom: 1px solid var(--garis);
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--teks-sekunder);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--teks-sekunder);
+      max-width: 60ch;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--teks-hitam);
+      color: var(--bg-putih);
+      border: 1.5px solid var(--teks-hitam);
+      padding: 14px 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--bg-putih);
+      color: var(--teks-hitam);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      color: var(--teks-hitam);
+      border: 1.5px solid var(--garis);
+      padding: 14px 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover { border-color: var(--teks-hitam); }
+
+    /* Galeri Produk (Grid 3 Kolom) */
+    .produk-section { padding: 88px 0 96px; }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--garis);
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-note {
+      font-size: 0.92rem;
+      color: var(--teks-sekunder);
+      max-width: 42ch;
+    }
+
+    .produk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .produk-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--garis);
+      background-color: var(--bg-putih);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .produk-card:hover {
+      border-color: var(--teks-hitam);
+      transform: translateY(-4px);
+    }
+
+    .produk-media {
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-abu-muda);
+      overflow: hidden;
+      border-bottom: 1px solid var(--garis);
+    }
+
+    .produk-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .produk-card:hover .produk-media img { transform: scale(1.04); }
+
+    .produk-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    .produk-meta {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--teks-sekunder);
+      margin-bottom: 8px;
+    }
+
+    .produk-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .produk-desc {
+      font-size: 0.9rem;
+      color: var(--teks-sekunder);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .produk-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--garis);
+      padding-top: 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .produk-cta:hover { text-decoration: underline; }
+
+    /* Footer / Kontak (Hitam & Putih) */
+    .footer {
+      background-color: var(--teks-hitam);
+      color: var(--bg-putih);
+      padding: 72px 0 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .footer-brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .footer-text {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 38ch;
+    }
+
+    .footer-heading {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 14px;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .footer-list a {
+      color: var(--bg-putih);
+      border-bottom: 1px solid transparent;
+      display: inline-block;
+      transition: border-color 0.2s ease;
+    }
+
+    .footer-list a:hover { border-bottom-color: var(--bg-putih); }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Responsif Tablet & HP */
+    @media (max-width: 900px) {
+      .produk-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background-color: var(--bg-putih);
+        border-bottom: 1px solid var(--garis);
+        padding: 12px 24px 20px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; width: 100%; }
+      .hero { padding: 64px 0 56px; }
+      .produk-section { padding: 64px 0 72px; }
+      .produk-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR STICKY -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="logo">M. SANDHI MAULANA</a>
+      <button type="button" class="menu-toggle" id="menuToggle">Menu</button>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="container">
+        <p class="hero-subtitle">Siswa Kelas XI DKV, SMKN 4 Penajam Paser Utara (PPU)</p>
+        <h1 class="hero-title">Muhammad Sandhi Maulana</h1>
+        <p class="hero-desc">
+          Menyediakan jasa desain grafis dan cetak produk kustom berkualitas tinggi. Mengubah ide kreatif menjadi produk nyata dengan tampilan modern dan profesional.
+        </p>
+        <div class="hero-actions">
+          <!-- GANTI NOMOR WHATSAPP DI BAWAH INI -->
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Pesan via WhatsApp &rarr;
+          </a>
+          <a href="#produk" class="btn-secondary">Lihat Katalog Produk</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI PRODUK (GRID 3 KOLOM) -->
+    <section id="produk" class="produk-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Katalog Produk Kustom</h2>
+          <p class="section-note">
+            Produk cetak pilihan dengan sentuhan desain modern, rapi, dan siap disesuaikan dengan kebutuhan Anda.
+          </p>
+        </div>
+
+        <div class="produk-grid">
+          <!-- CARD 1: ID CARD CUSTOM -->
+          <article class="produk-card">
+            <div class="produk-media">
+              <!-- GANTI FOTO ID CARD DI SINI -->
+              <img src="images/id-card-custom.jpg" alt="ID Card Custom" />
+            </div>
+            <div class="produk-body">
+              <p class="produk-meta">01 &middot; Identitas &amp; Event</p>
+              <h3 class="produk-name">ID Card Custom</h3>
+              <p class="produk-desc">
+                Cetak kartu identitas bahan PVC tebal dengan warna tajam dan presisi. Cocok untuk panitia event, organisasi sekolah, maupun kebutuhan instansi.
+              </p>
+              <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20ID%20Card%20Custom." target="_blank" rel="noopener noreferrer" class="produk-cta">
+                <span>Pesan ID Card</span><span>&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 2: MUG CUSTOM -->
+          <article class="produk-card">
+            <div class="produk-media">
+              <!-- GANTI FOTO MUG DI SINI -->
+              <img src="images/mug-custom.jpg" alt="Mug Custom" />
+            </div>
+            <div class="produk-body">
+              <p class="produk-meta">02 &middot; Merchandise &amp; Hadiah</p>
+              <h3 class="produk-name">Mug Custom</h3>
+              <p class="produk-desc">
+                Mug keramik berkualitas dengan hasil cetak sublimasi yang bersih, detail, dan tahan lama. Ideal untuk suvenir acara, kado spesial, atau koleksi pribadi.
+              </p>
+              <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20Mug%20Custom." target="_blank" rel="noopener noreferrer" class="produk-cta">
+                <span>Pesan Mug Custom</span><span>&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 3: KAOS CUSTOM -->
+          <article class="produk-card">
+            <div class="produk-media">
+              <!-- GANTI FOTO KAOS DI SINI -->
+              <img src="images/kaos-custom.jpg" alt="Kaos Custom" />
+            </div>
+            <div class="produk-body">
+              <p class="produk-meta">03 &middot; Apparel &amp; Komunitas</p>
+              <h3 class="produk-name">Kaos Custom</h3>
+              <p class="produk-desc">
+                Kaos berbahan katun lembut yang nyaman dipakai sehari-hari dengan sablon presisi. Siap untuk kebutuhan kelas, komunitas, maupun desain personal.
+              </p>
+              <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20memesan%20Kaos%20Custom." target="_blank" rel="noopener noreferrer" class="produk-cta">
+                <span>Pesan Kaos Custom</span><span>&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER / KONTAK -->
+  <footer id="kontak" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">M. SANDHI MAULANA</p>
+          <p class="footer-text">
+            Siswa Kelas XI DKV, SMKN 4 Penajam Paser Utara (PPU). Layanan desain grafis dan cetak produk kustom berkualitas tinggi.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">Kontak &amp; Media Sosial</p>
+          <ul class="footer-list">
+            <!-- GANTI USERNAME INSTAGRAM DI SINI -->
+            <li><a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer">Instagram: @username</a></li>
+            <!-- GANTI NOMOR WHATSAPP DI SINI -->
+            <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">WhatsApp: https://wa.me/6281234567890</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Lokasi</p>
+          <ul class="footer-list">
+            <li>SMKN 4 Penajam Paser Utara</li>
+            <li style="color: rgba(255,255,255,0.68);">Kalimantan Timur, Indonesia</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Muhammad Sandhi Maulana</span>
+        <span>XI DKV &middot; SMKN 4 Penajam Paser Utara</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
